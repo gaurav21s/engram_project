@@ -1,0 +1,29 @@
+[project]
+name = "engram-support-bot"
+version = "0.1.0"
+description = "Customer-support bot on Engram (Weaviate) memory layer + Groq"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "chromadb>=1.5.9",
+    "groq>=1.4.0",
+    "pandas>=3.0.3",
+    "pyarrow>=24.0.0",
+    "python-dotenv>=1.2.2",
+    "rank-bm25>=0.2.2",
+    "requests>=2.34.2",
+    "streamlit>=1.40",
+    "tiktoken>=0.8",
+    "weaviate-engram>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/support_bot"]
+
+[project.scripts]
+support-ingest = "support_bot.scripts.ingest:main"
+support-eval = "support_bot.scripts.evaluate:main"
